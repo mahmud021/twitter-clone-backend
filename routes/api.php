@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Tweet;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -9,7 +10,6 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::get('/tweets', function () {
-    sleep(2);
     return Tweet::with('user:id,name,username,avatar')->latest()->paginate(10);
 });
 
@@ -28,4 +28,8 @@ Route::post('/tweets/', function (Request $request) {
       "body" => $request->body,
       "user_id" => 1,
   ]);
+});
+
+Route::get("users/{user}", function (User $user) {
+    return $user->only('name', 'username', 'avatar','profile','location', 'link', 'linkText', "created_at");
 });
